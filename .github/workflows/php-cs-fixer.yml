@@ -1,14 +1,10 @@
 name: PHP-CS-Fixer
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
+on: push
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     name: PER-CS
 
@@ -19,4 +15,5 @@ jobs:
           php-version: 8.3
           coverage: xdebug
           tools: php-cs-fixer, cs2pr
-      - run: php-cs-fixer fix . --dry-run --rules=@PER-CS --format=checkstyle | cs2pr
+      - run: php-cs-fixer fix . --dry-run --rules=@PER-CS --format=checkstyle | 
+          cs2pr
